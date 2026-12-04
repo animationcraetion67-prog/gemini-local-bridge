@@ -1,0 +1,25 @@
+name: Build Windows exe
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Build release exe
+        working-directory: src-tauri
+        run: cargo build --release
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gemini-local-bridge-windows
+          path: |
+            src-tauri/target/release/gemini-local-bridge.exe
+            src-tauri/icons/icon.ico
